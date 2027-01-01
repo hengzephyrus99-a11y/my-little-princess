@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe5f0">
+  <title>My Little Princess 💗</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <audio id="backgroundMusic" src="audio/background.mp3" loop preload="auto"></audio>
+  <audio id="fireworksSound" src="audio/fireworks.mp3" preload="auto"></audio>
+
+  <canvas id="fireworks"></canvas>
+  <div class="floating-background" id="floatingBackground"></div>
+
+  <header class="top-bar">
+    <div class="brand">♡ My Little Princess ♡</div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div id="progressFill"></div>
+      </div>
+      <span id="progressText">Your magical journey</span>
+    </div>
+    <button id="musicButton" class="music-button" aria-label="Toggle music">🎵 Music on</button>
+  </header>
+
+  <main>
+
+    <section class="screen active" id="screen0">
+      <div class="castle-scene">
+        <div class="moon">☾</div>
+        <div class="castle">🏰</div>
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
+        <span class="castle-cloud cloud-left">☁️</span>
+        <span class="castle-cloud cloud-right">☁️</span>
+      </div>
+      <p class="eyebrow">A little magical world awaits...</p>
+      <h1>Welcome, <span>My Little Princess</span> 🩷</h1>
+      <p class="intro">Somewhere beyond the stars, a little world was created for one very special person.</p>
+      <p class="intro">And that person is you, Neiy. ✨</p>
+      <button class="main-button" data-next>Enter Your Magical World ♡</button>
+      <p class="tiny-note">Made with love, especially for you.</p>
+    </section>
+
+    <section class="screen" id="screen1">
+      <p class="eyebrow">Your own little fairytale</p>
+      <h2>A Door to a World of Wonders</h2>
+      <div class="door-scene">
+        <div class="door-frame">
+          <div class="door-heart">♡</div>
+          <div class="door-label">For Neiy</div>
+          <div class="door-knob"></div>
+        </div>
+      </div>
+      <p class="story">Every little corner of this world holds a surprise. Take your time, princess. This journey is made just for you.</p>
+      <button class="main-button" data-next>Open the next chapter ✨</button>
+    </section>
+
+    <section class="screen" id="screen2">
+      <p class="eyebrow">A little note before we begin</p>
+      <h2>Something Special Is Waiting...</h2>
+      <div class="envelope" id="envelope">
+        <div class="envelope-paper">For my princess 💌</div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front">♡</div>
+      </div>
+      <p class="story" id="letterHint">A little letter is waiting. Tap the envelope.</p>
+      <button class="main-button" id="openEnvelope">Open the letter 💌</button>
+      <button class="text-button hidden" id="letterContinue" data-next>Continue our little journey →</button>
+    </section>
+
+    <section class="screen" id="screen3">
+      <p class="eyebrow">A garden full of little happiness</p>
+      <h2>The Garden of Sweet Words 🌷</h2>
+      <p class="story">Every flower has a little message. Choose one and see what is waiting.</p>
+      <div class="flower-garden">
+        <button class="flower" data-message="You deserve all the beautiful things life has to offer. 🌸">🌷</button>
+        <button class="flower" data-message="Your smile can make an ordinary day feel special. 🌼">🌼</button>
+        <button class="flower" data-message="Never forget how precious and important you are. 🌹">🌹</button>
+        <button class="flower" data-message="May your days be filled with peace, laughter, and happiness. 🌺">🌺</button>
+        <button class="flower" data-message="Keep believing in yourself. Your dreams matter. 🪻">🪻</button>
+        <button class="flower" data-message="You are worthy of kindness, care, and beautiful memories. 💗">🌸</button>
+      </div>
+      <div class="message-card" id="flowerMessage">♡<p>Tap a flower to discover a little surprise.</p></div>
+      <button class="main-button" data-next>Walk a little further 🦋</button>
+    </section>
+
+    <section class="screen" id="screen4">
+      <p class="eyebrow">A tiny world inside a little globe</p>
+      <h2>The Princess's Snow Globe ❄️</h2>
+      <button class="snow-globe" id="snowGlobe" aria-label="Shake the snow globe">
+        <span class="globe-scene">🏰</span>
+        <span class="globe-sparkles">✧ ✦ ✧</span>
+      </button>
+      <p class="story" id="globeMessage">Tap the snow globe and let a little magic begin.</p>
+      <button class="main-button" id="shakeGlobe">Make a little magic ✨</button>
+      <button class="text-button hidden" id="globeContinue" data-next>Follow the stars →</button>
+    </section>
+
+    <section class="screen" id="screen5">
+      <p class="eyebrow">Above the clouds</p>
+      <h2>A Place Where Dreams Bloom ☁️</h2>
+      <div class="cloud-world">
+        <div class="cloud">☁️</div>
+        <div class="cloud cloud-right">☁️</div>
+        <div class="dream-star">⭐️</div>
+        <div class="dream-star star-right">✨</div>
+      </div>
+      <div class="quote-card">
+        <p>“May you never stop dreaming, never stop growing, and never doubt how much good the future can hold.”</p>
+      </div>
+      <p class="story">There are so many beautiful things ahead of you. I hope this year gives you the courage to reach for every dream.</p>
+      <button class="main-button" data-next>Visit the wishing well 💫</button>
+    </section>
+
+    <section class="screen" id="screen6">
+      <p class="eyebrow">Make a wish, princess</p>
+      <h2>The Wishing Well 🌙</h2>
+      <button class="wishing-well" id="wishingWell">
+        <span>✨</span>
+        <strong>♡</strong>
+        <small>MAKE A WISH</small>
+      </button>
+      <p class="story" id="wishMessage">Tap the wishing well to receive a little wish.</p>
+      <button class="main-button" id="wishButton">Give me a wish 💗</button>
+      <button class="text-button hidden" id="wishContinue" data-next>There's more magic ahead →</button>
+    </section>
+
+    <section class="screen" id="screen7">
+      <p class="eyebrow">A treasure made of kind words</p>
+      <h2>The Treasure of Sweet Words 🎁</h2>
+      <button class="treasure" id="treasure" aria-label="Open treasure chest">
+        <span class="treasure-lock">♡</span>
+        <span class="treasure-box">🎁</span>
+      </button>
+      <p class="story" id="treasureMessage">A little treasure is waiting to be opened.</p>
+      <button class="main-button" id="treasureButton">Open your treasure 💝</button>
+      <button class="text-button hidden" id="treasureContinue" data-next>Discover another surprise →</button>
+    </section>
+
+    <section class="screen" id="screen8">
+      <p class="eyebrow">Little letters from the heart</p>
+      <h2>Letters Across the Stars 💌</h2>
+      <p class="story">Choose a little envelope. Each one has a different message.</p>
+      <div class="letter-row">
+        <button class="mini-envelope" data-letter="No matter how busy life becomes, I hope you always find a little time to rest, smile, and take care of yourself. 💗">💌<small>For your days</small></button>
+        <button class="mini-envelope" data-letter="When things feel difficult, remember that one hard day does not define your whole journey. Keep going at your own pace. 🌷">💌<small>For your heart</small></button>
+        <button class="mini-envelope" data-letter="I hope this year brings you lovely memories, new adventures, and countless moments that make you happy. ✨">💌<small>For your future</small></button>
+        </div>
+      <div class="message-card large-message" id="littleLetter">Choose an envelope to read your surprise.</div>
+      <button class="main-button" data-next>One more beautiful place 🌌</button>
+    </section>
+
+    <section class="screen" id="screen9">
+      <p class="eyebrow">A little royal celebration</p>
+      <h2>The Princess's Carousel 🎠</h2>
+      <div class="carousel-scene">
+        <div class="carousel-top">✧ ♡ ✧</div>
+        <div class="carousel-horses">🐴 🦄 🐴</div>
+        <div class="carousel-base"></div>
+      </div>
+      <p class="story">If happiness were a carousel, I hope you could ride it through every beautiful day of this new year.</p>
+      <div class="quote-card">
+        <p>Keep your beautiful dreams close, princess. The world still has so many wonderful things for you to discover.</p>
+      </div>
+      <button class="main-button" data-next>Let's visit our little universe 🌠</button>
+    </section>
+
+    <section class="screen" id="screen10">
+      <p class="eyebrow">A little universe of hope</p>
+      <h2>Under the Same Stars 🌌</h2>
+      <div class="universe">
+        <span>✦</span><span>♡</span><span>✧</span>
+        <span>⭐️</span><span>✦</span><span>✨</span>
+        <span>♡</span><span>✧</span><span>✦</span>
+      </div>
+      <div class="quote-card">
+        <p>Even when two people are far apart, they can still look at the same sky and share a little hope for tomorrow.</p>
+      </div>
+      <p class="story">May the distance between places never stop you from feeling cared for, appreciated, and remembered.</p>
+      <button class="main-button" data-next>There's a secret waiting for you 🤫</button>
+    </section>
+
+    <section class="screen" id="screen11">
+      <p class="eyebrow">A secret, just for you</p>
+      <h2>From My Heart to Yours 💗</h2>
+      <div class="secret-seal" id="secretSeal">♡</div>
+      <p class="story" id="secretHint">There's something here that I really want you to read.</p>
+      <button class="main-button" id="secretButton">Reveal my secret letter 💌</button>
+      <div class="secret-letter hidden" id="secretLetter">
+        <div class="letter-decoration">🌷 ✨ 🌷</div>
+        <h3>My love, Neiy...</h3>
+        <p>This is a message from your man who loves you endlessly. Even though we're far from each other, my heart will always hold something special for you.</p>
+        <p>I wish I could be there to keep you warm and remind you how special you are. I wish the very best things would happen to you in this new year.</p>
+        <p>May everything become better and better after all the struggles you went through last year. I hope this year brings you happiness, peace, strength, and beautiful moments.</p>
+        <p>Love you, my little princess, Neiy. 🩷❤️</p>
+        <div class="letter-signature">Always wishing the best for you ♡</div>
+      </div>
+      <button class="text-button hidden" id="secretContinue" data-next>Keep this little moment in your heart →</button>
+    </section>
+
+    <section class="screen" id="screen12">
+      <p class="eyebrow">The last little surprise...</p>
+      <h2>One More Thing, My Princess</h2>
+      <div class="final-heart-area">
+        <div class="final-heart" id="finalHeart">♡</div>
+      </div>
+      <p class="story" id="finalHeartText">Tap the little heart. There's something I want you to see.</p>
+      <button class="main-button" id="heartButton">One last surprise 💖</button>
+      <button class="text-button hidden" id="heartContinue" data-next>Let's celebrate together ✨</button>
+    </section>
+
+    <section class="screen finale" id="screen13">
+      <div class="finale-crown">👑</div>
+      <p class="eyebrow">For the one and only</p>
+      <h1>My Little Princess</h1>
+      <div class="giant-heart">💖</div>
+      <h2 class="forever">I love you forever and ever 💖</h2>
+      <p class="story">Happy New Year, Neiy! May this year be kinder, brighter, and filled with beautiful surprises.</p>
+      <div class="firework-message">✨ You are special. You are appreciated. You deserve happiness. ✨</div>
+      <button class="main-button" id="fireworkButton">Make the sky sparkle 🎆</button>
+      <button class="text-button" id="replayButton">♡ Experience this little world again</button>
+      <p class="tiny-note">A little world, made especially for you. 🩷</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Made with love ♡</span>
+    <span>For Neiy 🩷</span>
+  </footer>
+</body>
+</html>
